@@ -1,20 +1,31 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content class="ion-padding">
+  <div *ngIf="!showMenu" class="buttonNav" (click)="showMenu = true; $event.stopPropagation()">&#9776;</div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div *ngIf="showMenu" class="flags">
+    <span class="flag" *ngFor="let country of countries" (click)="chooseCountry(country)">
+      <img class="flagPic" [src]="'assets/imgs/flags/' + country.name + '.png'" [alt]="country.name" />
+    </span>
+  </div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="matbeot">
+    <span class="matbea" *ngFor="let matbea of chosenCountry.matbeot" (click)="addAmount(matbea)">
+      <img class="matbeaPic" [src]="'assets/imgs/matbeot/' + chosenCountry.name + '/' + matbea + '.png'" [alt]="matbea" />
+    </span>
+  </div>
+
+  <div class="koupatTzedaka">
+    <img class="tzedakaPic" src="assets/imgs/tzedaka.png" alt="Tzedakah Box" />
+  </div>
+
+  <div class="amount">
+    TOTAL AMOUNT : {{ amountSaved }} {{ chosenCountry.moneySign }}
+  </div>
+
+  <div class="donate">
+    <ion-button size="large" (click)="openWithInAppBrowser('http://www.jgive.com')">Donate</ion-button>
+  </div>
+
+  <div class="refresh">
+    <ion-button size="large" (click)="refreshAmount()">Reset the amount</ion-button>
   </div>
 </ion-content>
